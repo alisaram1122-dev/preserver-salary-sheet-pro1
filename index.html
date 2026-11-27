@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preserver Trans LLC | Payroll Pro</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="logo">PT</div>
+    <p class="company">PRESERVER TRANS LLC</p>
+    <h1>Driver Payroll Pro</h1>
+    <p class="muted">Secure Payroll Management</p>
+    <form id="loginForm">
+      <label>Password</label>
+      <input id="loginPassword" type="password" required placeholder="Enter password">
+      <button class="btn primary full">Sign In</button>
+      <p id="loginError" class="error"></p>
+    </form>
+    <small>First password: admin123</small>
+  </div>
+</div>
+
+<div id="application" class="application hidden">
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo small-logo">PT</div>
+    <div>
+      <b>PRESERVER TRANS</b>
+      <small>PAYROLL PRO</small>
+    </div>
+  </div>
+
+  <nav>
+    <button class="nav active" data-page="dashboard">▦ Dashboard</button>
+    <button class="nav" data-page="salary">＋ Create Salary</button>
+    <button class="nav" data-page="drivers">♙ Drivers</button>
+    <button class="nav" data-page="history">◷ Salary History</button>
+    <button class="nav" data-page="reports">▤ Reports</button>
+    <button class="nav" data-page="deleted">⌫ Deleted Records</button>
+    <button class="nav" data-page="settings">⚙ Settings</button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <b id="sidebarManager">Administrator</b>
+    <small>Payroll Manager</small>
+    <button id="logoutBtn" class="btn outline full">Sign Out</button>
+  </div>
+</aside>
+
+<main class="main-content">
+<header class="topbar">
+  <div>
+    <small class="eyebrow">PRESERVER TRANS LLC · USA CALIFORNIA</small>
+    <h2 id="pageTitle">Dashboard</h2>
+  </div>
+  <button class="btn gold" data-open="salary">+ Create Salary</button>
+</header>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+  <div class="stats-grid">
+    <div class="stat-card"><span>Total Drivers</span><strong id="totalDrivers">0</strong></div>
+    <div class="stat-card"><span>Total Miles</span><strong id="totalMiles">0</strong></div>
+    <div class="stat-card"><span>Gross Salary</span><strong id="grossSalary">$0.00</strong></div>
+    <div class="stat-card"><span>Total Advance</span><strong id="totalAdvance">$0.00</strong></div>
+    <div class="stat-card"><span>Total Deductions</span><strong id="totalFine">$0.00</strong></div>
+    <div class="stat-card featured"><span>Remaining Pay</span><strong id="remainingPay">$0.00</strong></div>
+  </div>
+
+  <div class="panel">
+    <h3>Recent Salary Records</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Date</th><th>Driver</th><th>Truck</th>
+          <th>Miles</th><th>Gross</th><th>Remaining</th>
+        </tr></thead>
+        <tbody id="recentRecords"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CREATE SALARY -->
+<section id="salary" class="page">
+<div class="panel">
+  <h3>Create Driver Salary</h3>
+  <form id="salaryForm">
+    <input type="hidden" id="salaryId">
+
+    <div class="form-grid">
+      <label>Driver Name *
+        <select id="salaryDriver" required></select>
+      </label>
+
+      <label>Salary Date *
+        <input type="date" id="salaryDate" required>
+      </label>
+
+      <label>Previous Miles
+        <input type="number" id="previousMiles" readonly value="0">
+      </label>
+
+      <label>Current Miles *
+        <input type="number" id="currentMiles" min="0" step="0.01" required>
+      </label>
+
+      <label>Total Miles
+        <input type="number" id="calculatedMiles" readonly>
+      </label>
+
+      <label>Rate Per Mile ($)
+        <input type="number" id="mileRate" min="0" step="0.0001" required>
+      </label>
+
+      <label>Layover ($)
+        <input type="number" id="layover" min="0" value="0" step="0.01">
+      </label>
+
+      <label>Other Earnings ($)
+        <input type="number" id="bonus" min="0" value="0" step="0.01">
+      </label>
+
+      <label>Fine / Deduction ($)
+        <input type="number" id="fine" min="0" value="0" step="0.01">
+      </label>
+
+      <label>Advance Paid ($)
+        <input type="number" id="advance" min="0" value="0" step="0.01">
+      </label>
+
+      <label class="wide">Notes
+        <textarea id="salaryNotes" rows="3"></textarea>
+      </label>
+    </div>
+
+    <div class="calculation">
+      <div>Base Salary <b id="baseSalary">$0.00</b></div>
+      <div>Gross Salary <b id="grossAmount">$0.00</b></div>
+      <div>Remaining Pay <b id="netAmount">$0.00</b></div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" id="clearSalary" class="btn secondary">Clear</button>
+      <button class="btn primary">Save Salary</button>
+    </div>
+  </form>
+</div>
+</section>
+
+<!-- DRIVERS -->
+<section id="drivers" class="page">
+<div class="panel">
+  <div class="section-heading">
+    <h3>Driver Directory</h3>
+    <button id="addDriverBtn" class="btn primary">+ Add Driver</button>
+  </div>
+
+  <form id="driverForm" class="hidden">
+    <input type="hidden" id="driverId">
+    <div class="form-grid">
+      <label>Driver Name *
+        <input id="driverName" required>
+      </label>
+      <label>Truck Number
+        <input id="truckNumber">
+      </label>
+      <label>Phone Number
+        <input id="driverPhone">
+      </label>
+      <label>Address
+        <input id="driverAddress">
+      </label>
+      <label>Rate Per Mile ($)
+        <input id="driverRate" type="number" min="0" step="0.0001">
+      </label>
+      <label>Status
+        <select id="driverStatus">
+          <option>Active</option>
+          <option>Inactive</option>
+        </select>
+      </label>
+    </div>
+    <div class="form-actions">
+      <button type="button" id="cancelDriver" class="btn secondary">Cancel</button>
+      <button class="btn primary">Save Driver</button>
+    </div>
+  </form>
+
+  <input id="driverSearch" class="search" placeholder="Search driver...">
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>Driver</th><th>Truck</th><th>Phone</th>
+        <th>Rate</th><th>Status</th><th>Actions</th>
+      </tr></thead>
+      <tbody id="driverRecords"></tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="page">
+<div class="panel">
+  <h3>Salary History</h3>
+  <input id="historySearch" class="search" placeholder="Search driver or date...">
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>Date</th><th>Driver</th><th>Truck</th><th>Miles</th>
+        <th>Gross</th><th>Fine</th><th>Advance</th>
+        <th>Remaining</th><th>Actions</th>
+      </tr></thead>
+      <tbody id="historyRecords"></tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- REPORTS -->
+<section id="reports" class="page">
+<div class="panel">
+  <h3>Payroll Reports</h3>
+  <div class="form-grid">
+    <label>From Date<input type="date" id="reportFrom"></label>
+    <label>To Date<input type="date" id="reportTo"></label>
+    <label>Driver<select id="reportDriver"></select></label>
+  </div>
+  <div class="form-actions">
+    <button id="generateReport" class="btn primary">Generate Report</button>
+    <button id="exportCSV" class="btn secondary">Export CSV</button>
+    <button onclick="window.print()" class="btn secondary">Print</button>
+  </div>
+  <div id="reportSummary"></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Date</th><th>Driver</th><th>Miles</th><th>Gross</th><th>Fine</th><th>Advance</th><th>Net</th></tr></thead>
+      <tbody id="reportRecords"></tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- DELETED -->
+<section id="deleted" class="page">
+<div class="panel">
+  <h3>Deleted Salary Records</h3>
+  <button id="unlockDeleted" class="btn secondary">Unlock Deleted Records</button>
+  <div id="deletedContent" class="hidden table-wrap">
+    <table>
+      <thead><tr><th>Deleted Date</th><th>Driver</th><th>Salary Date</th><th>Amount</th><th>Actions</th></tr></thead>
+      <tbody id="deletedRecords"></tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="page">
+<div class="panel">
+  <h3>Software Settings</h3>
+  <form id="settingsForm">
+    <div class="form-grid">
+      <label>Company Name<input id="companyName"></label>
+      <label>Manager Name<input id="managerName"></label>
+      <label>Designation<input id="designation"></label>
+      <label>Default Rate Per Mile<input type="number" id="defaultRate" min="0" step="0.0001"></label>
+      <label>Theme
+        <select id="theme">
+          <option value="navy">Navy & Gold</option>
+          <option value="forest">Forest & Gold</option>
+          <option value="slate">Slate & Blue</option>
+        </select>
+      </label>
+      <label>Font Family
+        <select id="fontFamily">
+          <option>Inter</option>
+          <option>Arial</option>
+          <option>Georgia</option>
+          <option>Times New Roman</option>
+        </select>
+      </label>
+      <label>Font Size
+        <select id="fontSize">
+          <option>13px</option><option>14px</option>
+          <option>15px</option><option>16px</option><option>17px</option>
+        </select>
+      </label>
+      <label>Font Style
+        <select id="fontStyle">
+          <option value="normal">Normal</option>
+          <option value="italic">Italic</option>
+        </select>
+      </label>
+      <label class="wide">Change Password
+        <input id="newPassword" type="password" minlength="6" placeholder="Leave blank to keep current password">
+      </label>
+    </div>
+    <div class="form-actions">
+      <button class="btn primary">Save Settings</button>
+    </div>
+  </form>
+</div>
+<div class="notice">
+  Data is saved in this browser on this device. This version does not provide cloud synchronization or server-level security.
+</div>
+</section>
+
+<footer>© <span id="year"></span> Preserver Trans LLC | Driver Payroll Pro</footer>
+</main>
+</div>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
